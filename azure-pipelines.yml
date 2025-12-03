@@ -9,6 +9,7 @@ resources:
 - repo: self
 
 variables:
+  # FIX: Added closing single quote
   tag: '$(Build.BuildId)'
 
 stages:
@@ -20,6 +21,8 @@ stages:
     pool:
       vmImage: ubuntu-latest
     steps:
+    
+    # 1. Docker Build Task
     - task: Docker@2
       displayName: Build an image
       inputs:
@@ -27,3 +30,10 @@ stages:
         dockerfile: '$(Build.SourcesDirectory)/Dockerfile'
         tags: |
           $(tag)
+    - task: aqciconnect@2
+      inputs:
+        appURL: 'https://app.accelq.io'
+        userName: 'phani.yvn@aqsupport.com'
+        apiKey: '7wkGaMKar3UOx_ut-n6LedUC9xH6FXHDJr87hPb8JXwaq'
+        tenantCode: 'aqsupport'
+        jobId: '7193'
